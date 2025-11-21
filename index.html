@@ -1,0 +1,161 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Saihanergirlfriend</title>
+<style>
+  :root{
+    --bg:#FFC5D3;
+    --card:#ffffff;
+    --accent:#ff4d6d;
+    --text:#2b2b2b;
+  }
+  html,body{
+    height:100%;
+    margin:0;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    background:var(--bg);
+  }
+  body{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:22px;
+  }
+  .container{
+    width:100%;
+    max-width:760px;
+    text-align:center;
+  }
+  .card{
+    background:var(--card);
+    border-radius:24px;
+    padding:40px 30px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.12);
+  }
+  h1{
+    margin:0 0 8px;
+    font-size:24px;
+    color:var(--text);
+    font-weight:700;
+  }
+  p.lead{
+    margin:0 0 20px;
+    color:#444;
+    font-size:15px;
+  }
+  .heart-wrap{
+    display:inline-block;
+    cursor:pointer;
+    user-select:none;
+    margin-bottom:10px;
+  }
+  .heart{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:64px;
+    background:conic-gradient(from 200deg, #ffd6de, #ffeef2 40%, #ffffff 42%);
+    border:6px solid rgba(255,77,109,0.15);
+    transition:transform .6s cubic-bezier(.2,.9,.25,1);
+    box-shadow:0 10px 30px rgba(255,77,109,0.2);
+  }
+  .extra{
+    color:white;
+    font-weight:700;
+    margin-top:12px;
+    font-size:16px;
+    text-shadow:0 2px 4px rgba(0,0,0,0.2);
+  }
+  .letter{
+    margin-top:25px;
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .9s cubic-bezier(.2,.9,.25,1),opacity .5s;
+    opacity:0;
+  }
+  .letter.open{
+    max-height:2000px;
+    opacity:1;
+  }
+  .note{
+    text-align:left;
+    background:white;
+    padding:22px;
+    border-radius:14px;
+    border:1px solid rgba(0,0,0,0.05);
+    box-shadow:0 10px 35px rgba(20,20,20,0.05);
+    white-space:pre-wrap;
+    font-size:17px;
+    line-height:1.55;
+    color:#333;
+  }
+  .heart.open{
+    transform:scale(.92) rotate(-8deg);
+  }
+  .closebtn{
+    margin-top:15px;
+    padding:8px 16px;
+    border-radius:12px;
+    background:#fff;
+    border:1px solid rgba(0,0,0,0.14);
+    cursor:pointer;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <h1>Happy Birthday Rushmila💗</h1>
+    <p class="lead">A secret letter from your Saihan 💐🌷</p>
+
+    <div class="heart-wrap" id="heartWrap" title="Open your letter">
+      <div class="heart" id="heart">💗</div>
+    </div>
+
+    <div class="extra">Click the Heart to Open this letter miss</div>
+
+    <div class="letter" id="letter">
+      <div class="note">
+Happy Birthday Rushmila, saihan er partner, wish you a greatest birthday ever you will have :D. I love you my jaan, you are the cutest girl I have ever met, Your beauty, Your innocence, Tomar raag amar kache onekkk prio.. Tomar hashi? Ishhh ki bolbo jaan tomar hashi ta eto bhalobashi ami ;..) eto cute eto mayabi tomar hashita.
+
+You are my sweetheart. Ami onek lucky tomar moto ekjon paisi. Please bhul korle buzhaio, mairo amake jaan but always amar kache amar hoye thaiko. Amar just only shudho amar Rushmila kei lagbe, jaan onek bhalobashi tomake.
+
+I want to build a future with youuu, Cute & Happy familyyy hobe amader inshAllah...
+
+Your Saihan 💐🌷
+      </div>
+      <button class="closebtn" id="close">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const heart = document.getElementById('heart');
+  const letter = document.getElementById('letter');
+  const close = document.getElementById('close');
+  const wrap = document.getElementById('heartWrap');
+
+  function openL(){
+    heart.classList.add('open');
+    letter.classList.add('open');
+    setTimeout(()=> heart.textContent='💌',380);
+  }
+  function closeL(){
+    heart.classList.remove('open');
+    letter.classList.remove('open');
+    setTimeout(()=> heart.textContent='💗',300);
+  }
+
+  wrap.addEventListener('click',()=>{
+    if(letter.classList.contains('open')) closeL();
+    else openL();
+  });
+  close.addEventListener('click',closeL);
+</script>
+</body>
+</html>
